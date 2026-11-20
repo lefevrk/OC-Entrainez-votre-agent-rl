@@ -1,6 +1,13 @@
 # Data
 /data/
 
+# Models (trained weights are not versioned; the folder itself is kept)
+/models/*
+!/models/.gitkeep
+
+# TensorBoard logs
+logs/
+
 # References
 /references/
 
