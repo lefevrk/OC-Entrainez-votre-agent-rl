@@ -22,7 +22,7 @@ dependencies = [
   "matplotlib",
   "python-dotenv",
   "scikit-learn",
-  "gymnasium[classic-control]>=1.4.0",
+  "gymnasium[classic-control,box2d]>=1.4.0",
   "stable-baselines3>=2.9.2",
   "torch>=2.15.0",
   "tensorboard>=2.21.0",
