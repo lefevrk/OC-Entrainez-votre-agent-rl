@@ -1,13 +1,12 @@
 scopes:
   - notebooks: exercise and mission notebooks (Colab/Jupyter)
   - env: Gymnasium environments (CartPole, FrozenLake, LunarLander-v3)
-  - modeling: training, hyperparameters, evaluation, saving (src/rl_pilot/modeling)
+  - modeling: training, hyperparameters, evaluation, saving (src/rl_pilot, pilots and simulation)
   - qlearning: hand-written Q-table and DQN (exercises 2 and 3)
   - api: pilot API (FastAPI, /play endpoint)
-  - gui: graphical interface to visualize a played episode (Streamlit/Gradio)
-  - dashboard: agent performance monitoring dashboard
-  - data: dataset.py, features.py and data/ folder
-  - plots: charts and figures (plots.py, reports/figures)
+  - gui: Streamlit app, game and dashboard pages (src/app)
+  - data: data/ folder (game history)
+  - plots: charts and figures (reports/figures)
   - config: config.py, pyproject, Makefile, pre-commit
   - docs: documentation (mkdocs, README, conventions)
   - tests: pytest tests

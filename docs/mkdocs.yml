@@ -69,7 +69,16 @@ plugins:
 nav:
   - Accueil: index.md
   - Démarrage: getting-started.md
+  - Utilisation:
+      - API du pilote: api.md
+      - Application (partie et tableau de bord): interfaces.md
   - Référence:
       - Configuration: reference/config.md
+      - Pilote DQN: reference/pilots.md
+      - Simulation: reference/simulation.md
+      - Historique SQLite: reference/storage.md
+      - Statistiques: reference/stats.md
+      - Client de l'API: reference/client.md
+      - API: reference/api.md
   - Décisions: decisions.md
   - Conventions: conventions.md

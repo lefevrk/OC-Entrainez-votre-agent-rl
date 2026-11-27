@@ -82,12 +82,18 @@ uv run mkdocs serve -f docs/mkdocs.yml
 ### Commandes utiles
 
 ```bash
-make data          # Préparer le jeu de données
 make lint          # Vérifier le formatage et le linting
 make format        # Appliquer le formatage et les corrections Ruff
 make test          # Exécuter les tests
+make coverage      # Tests et couverture (lignes et branches)
 make docs          # Construire le site de documentation
+make api           # Lancer l'API du pilote (http://127.0.0.1:8000)
+make app           # Lancer l'application : page Partie et tableau de bord (l'API doit tourner)
 ```
+
+### Voir le pilote automatique à l'œuvre
+
+Dans un premier terminal, `make api` démarre l'API (documentation interactive sur `/docs`). Dans un second, `make app` ouvre l'application Streamlit : la page « Partie » affiche une partie jouée par l'agent, la page « Tableau de bord » suit ses performances. Détails : [API du pilote](docs/docs/api.md) et [Application](docs/docs/interfaces.md).
 
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
@@ -97,14 +103,11 @@ make docs          # Construire le site de documentation
 ├── Makefile           <- Commandes de développement courantes
 ├── README.md          <- Documentation principale du projet
 ├── data
-│   ├── external       <- Données provenant de sources tierces
-│   ├── interim        <- Données intermédiaires transformées
-│   ├── processed      <- Données prêtes pour la modélisation
-│   └── raw            <- Données brutes immuables
+│   └── processed      <- Historique des parties de l'API (runs.db, ignoré par git)
 │
 ├── docs               <- Documentation MkDocs (voir docs/mkdocs.yml)
 │
-├── models             <- Modèles entraînés et prédictions sérialisées
+├── models             <- Modèles entraînés (seul le meilleur modèle est versionné)
 │
 ├── notebooks          <- Notebooks d'exploration et de modélisation
 │
@@ -116,16 +119,16 @@ make docs          # Construire le site de documentation
 │   └── figures        <- Graphiques destinés aux rapports et présentations
 │
 ├── src
-│   └── rl_pilot                 <- Package Python du projet
+│   ├── api                      <- API FastAPI du pilote (main.py, schemas.py)
+│   ├── app                      <- Application Streamlit : pages Partie et Tableau de bord
+│   └── rl_pilot                 <- Bibliothèque partagée par les trois applications
 │       ├── __init__.py          <- Initialise le package
+│       ├── client.py            <- Client HTTP de l'API (interface, tableau de bord, notebook)
 │       ├── config.py            <- Chemins, paramètres communs et masquage des chemins
-│       ├── dataset.py           <- Chargement et préparation des données
-│       ├── features.py          <- Construction des variables d'entrée
-│       ├── modeling
-│       │   ├── __init__.py
-│       │   ├── predict.py       <- Inférence avec un modèle entraîné
-│       │   └── train.py         <- Entraînement
-│       └── plots.py             <- Visualisations
+│       ├── pilots.py            <- Pilote DQN : chargement du modèle et décision
+│       ├── simulation.py        <- Jouer un épisode, mesurer, rendre la vidéo
+│       ├── stats.py             <- Statistiques des parties et décisions par circonstance
+│       └── storage.py           <- Historique des parties dans SQLite
 │
 └── tests              <- Tests unitaires
 ```

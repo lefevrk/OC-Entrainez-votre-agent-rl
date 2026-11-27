@@ -7,10 +7,8 @@ Chemins et paramètres communs, centralisés pour que les notebooks et les modul
 | Nom | Valeur |
 |---|---|
 | `PROJ_ROOT` | Racine du projet |
-| `RAW_DATA_DIR` | `data/raw/` (immuable) |
-| `INTERIM_DATA_DIR` | `data/interim/` |
-| `PROCESSED_DATA_DIR` | `data/processed/` |
-| `EXTERNAL_DATA_DIR` | `data/external/` |
+| `DATA_DIR` | `data/` (ignoré par git) |
+| `PROCESSED_DATA_DIR` | `data/processed/` (historique des parties, `runs.db`) |
 | `MODELS_DIR` | `models/` |
 | `REPORTS_DIR` | `reports/` |
 | `FIGURES_DIR` | `reports/figures/` (figures des notebooks, publiées dans cette documentation) |

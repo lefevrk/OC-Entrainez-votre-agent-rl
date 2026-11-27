@@ -15,7 +15,7 @@ Règles communes :
 
 ## Code
 
-- Le code du projet est dans `src/rl_pilot/`.
+- Le code du projet est dans `src/` : la bibliothèque partagée est `rl_pilot/` (pilote, simulation, historique, statistiques, client), et les deux applications sont `api/` (l'API) et `app/` (l'interface et le tableau de bord), qui l'importent.
 - Docstrings au format Google, en français ; la documentation de référence est générée à partir d'elles.
 - Dans `src/`, une condition invalide **lève une exception explicite** : `assert` est réservé aux notebooks et aux tests.
 - Avant chaque commit, `pre-commit` vérifie le formatage (`ruff`), le linting et lance les tests.
@@ -25,6 +25,24 @@ make lint    # Vérifier le formatage et le linting
 make format  # Appliquer le formatage et les corrections
 make test    # Exécuter les tests
 ```
+
+## Tests
+
+```bash
+make test       # tous les tests
+make coverage   # tests + couverture de la bibliothèque rl_pilot (rapport HTML dans htmlcov/)
+```
+
+On écrit des **tests unitaires** : de la logique isolée, sur des données fabriquées, sans modèle, sans simulateur et sans serveur. Ils sont rapides (quelques secondes) et vérifient un comportement utile :
+
+- l'issue d'une partie (atterri, crash, temps écoulé), le seuil de réussite et le coût en carburant ;
+- la **simulation** d'un épisode, avec un **pilote factice** (une fonction qui joue toujours la même action) : reproductibilité par graine, ce que le pilote voit et décide à chaque pas, rendu de la vidéo `.mp4` ;
+- les statistiques et la répartition des décisions par circonstance, sur des chiffres connus ;
+- l'historique SQLite (enregistrement, effacement, persistance) ;
+- le client de l'API (chaque méthode appelle la bonne route, les erreurs deviennent des `ApiError`) ;
+- la validation des requêtes de l'API.
+
+**Ce qui n'est pas testé automatiquement :** la décision du vrai modèle DQN (`DQNPilot.decide`), l'API (`src/api/main.py`) et l'application Streamlit (`src/app/`), vérifiées à la main, dans un navigateur. La couverture ne porte donc que sur `src/rl_pilot/`, avec un garde-fou à 70 % : c'est un moyen de repérer un oubli, pas un objectif.
 
 ## Workflow git
 
