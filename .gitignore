@@ -1,9 +1,11 @@
 # Data
 /data/
 
-# Models (trained weights are not versioned; the folder itself is kept)
+# Models (trained weights are not versioned, except the model served by the API)
 /models/*
 !/models/.gitkeep
+!/models/dqn_lunarlander_best.zip
+!/models/dqn_lunarlander_best.json
 
 # TensorBoard logs
 logs/
