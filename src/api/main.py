@@ -99,7 +99,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="Pilote automatique Eagle-1",
     description=DESCRIPTION,
-    version="0.1.0",
+    version="0.9.0",
     lifespan=lifespan,
 )
 

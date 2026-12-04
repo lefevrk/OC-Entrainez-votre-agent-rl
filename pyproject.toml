@@ -7,7 +7,7 @@ packages = ["src/rl_pilot", "src/api", "src/app"]
 
 [project]
 name = "rl-pilot"
-version = "0.0.1"
+version = "0.9.0"
 description = "Entraînement d'un agent d'apprentissage par renforcement"
 authors = [{ name = "Kilian LEFEVRE" }]
 
