@@ -41,7 +41,7 @@ test:
 ## Run all tests with coverage report (htmlcov/)
 .PHONY: coverage
 coverage:
-	uv run pytest --cov=src --cov-report=html --cov-report=term-missing
+	uv run pytest --cov=src/rl_pilot --cov-report=html --cov-report=term-missing
 
 ## Set up Python interpreter environment
 .PHONY: create_environment
@@ -63,16 +63,22 @@ setup_hooks:
 	uv run pre-commit install --hook-type pre-push
 
 
-## Make dataset
-.PHONY: data
-data: requirements
-	uv run src/rl_pilot/dataset.py
-
-
 ## Build the documentation site (docs/site)
 .PHONY: docs
 docs: requirements
 	uv run mkdocs build -f docs/mkdocs.yml --strict
+
+
+## Start the API (http://127.0.0.1:8000, interactive docs at /docs)
+.PHONY: api
+api: requirements
+	uv run uvicorn api.main:app --app-dir src --reload
+
+
+## Start the app: game page and dashboard (http://localhost:8501, the API must run)
+.PHONY: app
+app: requirements
+	uv run streamlit run src/app/main.py --server.port 8501
 
 
 #################################################################################
