@@ -11,7 +11,7 @@ A clear and concise description of what the bug is.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Run `make data` (or open notebook '...')
+1. Run `make api` (or open notebook '...')
 2. See error
 
 **Expected behavior**
@@ -23,7 +23,7 @@ If applicable, add screenshots or the relevant traceback / log lines to help exp
 **Environment (please complete the following information):**
 - OS: [e.g. macOS 15, Ubuntu 24.04]
 - Python version: [e.g. 3.12]
-- Command or notebook: [e.g. `make data`, `notebooks/02.01-kl-data-cleaning.ipynb`]
+- Command or notebook: [e.g. `make api`, `notebooks/04.01-kl-lunarlander-pid-control.ipynb`]
 - Commit or branch: [e.g. `main`, `abc1234`]
 
 **Additional context**

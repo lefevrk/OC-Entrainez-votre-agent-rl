@@ -1,9 +1,9 @@
 site_name: Entraînez votre agent RL
 site_description: Entraînement d'un agent d'apprentissage par renforcement.
 site_author: LEFEVRE Kilian
-site_url: https://lefevrk.github.io/oc-entrainez-votre-agent-rl/
-repo_url: https://github.com/lefevrk/oc-entrainez-votre-agent-rl
-repo_name: lefevrk/oc-entrainez-votre-agent-rl
+site_url: https://lefevrk.github.io/OC-Entrainez-votre-agent-rl/
+repo_url: https://github.com/lefevrk/OC-Entrainez-votre-agent-rl
+repo_name: lefevrk/OC-Entrainez-votre-agent-rl
 
 hooks:
   - hooks.py
@@ -69,7 +69,16 @@ plugins:
 nav:
   - Accueil: index.md
   - Démarrage: getting-started.md
+  - Utilisation:
+      - API du pilote: api.md
+      - Application (partie et tableau de bord): interfaces.md
   - Référence:
       - Configuration: reference/config.md
+      - Pilote DQN: reference/pilots.md
+      - Simulation: reference/simulation.md
+      - Historique SQLite: reference/storage.md
+      - Statistiques: reference/stats.md
+      - Client de l'API: reference/client.md
+      - API: reference/api.md
   - Décisions: decisions.md
   - Conventions: conventions.md
